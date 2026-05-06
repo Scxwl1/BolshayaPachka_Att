@@ -16,6 +16,13 @@ class EditMaterialWindow:
         self.window = tk.Toplevel(parent)
         self.window.title("Редактирование материала" if material_id else "Добавление материала")
         self.window.geometry("750x650")
+        header = tk.Frame(self.window, bg=BG_MAIN)
+        header.pack(fill=tk.X)
+        logo = tk.PhotoImage(file='resources/logo.png')
+        logo_label = tk.Label(header, image=logo, bg=BG_MAIN)
+        logo_label.image = logo
+        logo_label.pack(side=tk.LEFT, padx=5, pady=5)
+        tk.Label(header, text="Материал", font=("Verdana", 14, "bold"), bg=BG_MAIN, fg=ACCENT).pack(side=tk.LEFT)
         self.window.configure(bg=BG_MAIN)
         self.window.minsize(700, 600)
 

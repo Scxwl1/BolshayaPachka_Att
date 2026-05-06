@@ -21,7 +21,13 @@ class ListMaterialsWindow:
         self.root.title("Большая пачка – Список материалов")
         self.root.configure(bg=BG_MAIN)
         self.root.minsize(900, 600)
-
+        header = tk.Frame(self.root, bg=BG_MAIN)
+        header.pack(fill=tk.X)
+        logo = tk.PhotoImage(file='resources/logo.png')
+        logo_label = tk.Label(header, image=logo, bg=BG_MAIN)
+        logo_label.image = logo
+        logo_label.pack(side=tk.LEFT, padx=5, pady=5)
+        tk.Label(header, text="Материалы", font=("Verdana", 14, "bold"), bg=BG_MAIN, fg=ACCENT).pack(side=tk.LEFT)
         top_frame = tk.Frame(self.root, bg=BG_MAIN)
         top_frame.pack(fill=tk.X, padx=10, pady=5)
 
